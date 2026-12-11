@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
+import logoIcon from '../images/logo-icon.png'
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -11,7 +12,8 @@ function Navbar() {
     <nav>
       <div className="nav-bar">
         <Link to="/" className="logo" onClick={closeMenu}>
-          Mangalore Cashews and Dryfruits
+          <img src={logoIcon} alt="Mangalore Cashews logo" className="logo-img" />
+          <span>Mangalore Cashews and Dryfruits</span>
         </Link>
 
         <button
