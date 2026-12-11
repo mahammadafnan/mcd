@@ -35,7 +35,7 @@ function Location()
                     
                     <div className="card-action">
                         <a className='call-btn' href={`tel:${store.phone}`}>Call</a>
-                        <a className="direction-btn" href={store.mapUrl} target="_blank" rel="noreferrer">Get Direction</a>
+                        <a className="direction-btn" href={store.mapUrl} target="_blank" rel="noopener noreferrer">Get Direction</a>
 
                     </div>
                     </div>

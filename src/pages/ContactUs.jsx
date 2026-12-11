@@ -12,12 +12,14 @@ function ContactUs() {
   const [name, setName] = useState('')
   const [contact, setContact] = useState('')
   const [feedback, setFeedback] = useState('')
+  const [honeypot, setHoneypot] = useState('')
   const [sending, setSending] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (honeypot) return
     if (!feedback.trim() || sending) return
 
     setSending(true)
@@ -30,9 +32,10 @@ function ContactUs() {
         {
           _subject: 'New Customer Feedback - Mangalore Cashews & Dry Fruits',
           _captcha: 'false',
-          name: name.trim() || 'Anonymous',
-          contact: contact.trim() || 'Not provided',
-          message: feedback.trim(),
+          _honey: honeypot,
+          name: name.trim().slice(0, 80) || 'Anonymous',
+          contact: contact.trim().slice(0, 120) || 'Not provided',
+          message: feedback.trim().slice(0, 1500),
         },
         {
           headers: {
@@ -103,7 +106,7 @@ function ContactUs() {
                   <a
                     href="https://wa.me/916361380193"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                   >
                     +91 63613 80193 — Chat with us on WhatsApp
                   </a>
@@ -150,7 +153,19 @@ function ContactUs() {
           <form onSubmit={handleSubmit} className="feedback-form">
             <input
               type="text"
+              name="_honey"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ display: 'none' }}
+            />
+
+            <input
+              type="text"
               placeholder="Your Name (optional)"
+              maxLength={80}
               value={name}
               onChange={(e) => {
                 setName(e.target.value)
@@ -161,6 +176,7 @@ function ContactUs() {
             <input
               type="text"
               placeholder="Phone Number or Email (optional)"
+              maxLength={120}
               value={contact}
               onChange={(e) => {
                 setContact(e.target.value)
@@ -171,6 +187,8 @@ function ContactUs() {
             <textarea
               rows="5"
               placeholder="Write your feedback here..."
+              minLength={3}
+              maxLength={1500}
               value={feedback}
               onChange={(e) => {
                 setFeedback(e.target.value)

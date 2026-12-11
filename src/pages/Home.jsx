@@ -133,7 +133,7 @@ function Home() {
                   `Hi, I would like to enquire about ${product.name}, please share more details.`
                 )}`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 Enquire
               </a>
