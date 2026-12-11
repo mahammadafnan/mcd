@@ -1,0 +1,358 @@
+.home-page {
+  padding: 48px 50px;
+  overflow-x: clip;
+   background: linear-gradient(
+    to bottom,
+    rgba(128, 0, 32, 0.16) 0%,
+    rgba(128, 0, 32, 0) 25vh
+  );
+}
+
+.home-page h1 {
+  margin: 0 0 15px;
+  font-size: 40px;
+  letter-spacing: -0.02em;
+}
+
+.lineup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.lineup-header h1 {
+  margin: 0;
+}
+
+.lineup-arrows {
+  display: flex;
+  gap: 12px;
+}
+
+.arrow-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background-color: #c7c7cc;
+  color: #1d1d1f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.arrow-btn:hover {
+  background-color: #aeaeb2;
+  color: #000000;
+}
+
+.arrow-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.arrow-btn:disabled {
+  background-color: #d2d2d7;
+  color: #6e6e73;
+  cursor: default;
+}
+
+.arrow-btn:disabled:hover {
+  background-color: #bfbfc6;
+}
+
+.products-grid {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 50px;
+  margin: 0 -50px;
+  padding: 12px 50px 28px;
+  scrollbar-width: none;
+}
+
+.products-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.product-card {
+  flex: 0 0 calc((100% - 100px - 48px) / 3.45);
+  min-width: 270px;
+  scroll-snap-align: start;
+  background-color: #ffffff;
+  border: 1px solid #ececef;
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  background: linear-gradient(
+    to bottom,
+    rgb(255, 255, 255) 0%,
+    rgba(128, 0, 32, 0) 25vh
+  );
+}
+
+.product-card:hover {
+  /* transform: translateY(-6px); */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  /* border-color: #e6c96e; */
+}
+
+.product-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.product-link h3 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.product-img-box {
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background-color: #f9f9fb;
+  background: linear-gradient(
+    to bottom,
+    rgba(212, 197, 23, 0.566) 0%,
+    rgba(128, 0, 32, 0) 25vh
+  );
+}
+
+.product-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover .product-img-box img {
+  transform: scale(1.07);
+}
+
+.short-desc {
+  margin: 0;
+  font-size: 15px;
+  color: #424245;
+  line-height: 1.6;
+}
+
+.product-hover-info {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+}
+
+.product-card:hover .product-hover-info {
+  max-height: 180px;
+  opacity: 1;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #ececef;
+}
+
+.product-hover-info ul {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  font-size: 14px;
+  color: #55555a;
+  line-height: 1.5;
+}
+
+.read-more {
+  font-size: 13px;
+  font-weight: 600;
+  color: #66c95b;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.enquire-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0071e3;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.enquire-btn:hover {
+  background-color: #005bb5;
+}
+
+.why-section {
+  margin-top: 64px;
+}
+
+.why-section h2 {
+  font-size: 34px;
+  margin: 0 0 24px;
+  letter-spacing: -0.02em;
+}
+
+.marquee-wrapper {
+  margin: 0 -50px;
+  width: calc(100% + 100px);
+  overflow: hidden;
+  padding: 12px 0 24px;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: scrollCards 28s linear infinite;
+}
+
+.why-card {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  flex-shrink: 0;
+  margin-right: 20px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.why-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.why-card:hover .why-bg {
+  transform: scale(1.05);
+}
+
+.why-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0) 45%
+  );
+}
+
+.why-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: center;
+}
+
+.why-content h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+
+.why-content p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #424245;
+}
+
+@keyframes scrollCards {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 900px) {
+  .product-card {
+    flex: 0 0 calc((100% - 100px - 24px) / 2.25);
+  }
+}
+
+@media (max-width: 600px) {
+  .home-page {
+    padding: 28px 20px;
+  }
+
+  .home-page h1 {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .lineup-header {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .lineup-header h1 {
+    font-size: 26px;
+  }
+
+  .products-grid {
+    gap: 16px;
+    scroll-padding-inline: 20px;
+    margin: 0 -20px;
+    padding: 12px 20px 24px;
+  }
+
+  .product-card {
+    flex: 0 0 265px;
+    min-width: 265px;
+  }
+
+  .why-section {
+    margin-top: 40px;
+  }
+
+  .why-section h2 {
+    font-size: 26px;
+  }
+
+  .marquee-wrapper {
+    margin: 0 -20px;
+    width: calc(100% + 40px);
+  }
+
+  .why-card {
+    width: 245px;
+    height: 330px;
+    margin-right: 16px;
+  }
+}
